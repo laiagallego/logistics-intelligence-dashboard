@@ -131,11 +131,11 @@ div[data-testid="stMetric"] {{ background:white; border:1px solid {GRID}; border
 [data-testid="stChatMessage"] > :first-child:not([data-testid="stChatMessageContent"]) * {{ color: #fff !important; }}
 [data-testid="stChatMessage"]:has(.msg-bot) [data-testid="stChatMessageContent"] {{ background: #F1F4F8;
   color: {NAVY}; border-radius: 4px 16px 16px 16px; padding: 10px 14px; max-width: 92%; flex: 0 1 auto; }}
-[data-testid="stChatMessage"]:has(.msg-user) {{ flex-direction: row-reverse; }}
+[data-testid="stChatMessage"]:has(.msg-user) {{ flex-direction: row; justify-content: flex-end; }}
 [data-testid="stChatMessage"]:has(.msg-user) > :first-child:not([data-testid="stChatMessageContent"]) {{ display: none; }}
 [data-testid="stChatMessage"]:has(.msg-user) [data-testid="stChatMessageContent"] {{
   background: linear-gradient(135deg, {TEAL} 0%, {BLUE} 100%); border-radius: 16px 4px 16px 16px;
-  padding: 9px 14px; max-width: 82%; flex: 0 1 auto; margin-left: auto; }}
+  padding: 9px 14px; max-width: 82%; flex: 0 1 auto; margin-left: auto !important; margin-right: 0 !important; }}
 [data-testid="stChatMessage"]:has(.msg-user) [data-testid="stChatMessageContent"] * {{ color: #fff !important; }}
 [data-testid="stChatMessageContent"] p {{ margin-bottom: .35rem; font-size: .9rem; }}
 [data-testid="stChatMessageContent"] table {{ font-size: .8rem; }}
