@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.streamlit/secrets.toml
+.env
+
+# Raw data (too large / confidential; only processed Parquet is committed)
+data/raw/
+*.csv
+!docs/*.csv
+
+# Local artefacts
+*.duckdb
+*.duckdb.wal
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.claude/

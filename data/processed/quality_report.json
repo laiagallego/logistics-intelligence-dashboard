@@ -1,0 +1,167 @@
+{
+  "source_file": "raw_data_logistics_dashboard_clean.csv",
+  "raw_rows": 971618,
+  "raw_columns": 33,
+  "raw_column_names": [
+    "fulfillment_shipment_id",
+    "shipments",
+    "packages",
+    "order_id",
+    "carrier",
+    "warehouse_type",
+    "network_type",
+    "origin_node",
+    "dest_postal_code",
+    "country",
+    "sd_flag",
+    "order_day",
+    "ship_day",
+    "slam_date",
+    "dea_miss_type",
+    "dea_success",
+    "actual_delivery_day",
+    "external_ead",
+    "internal_ead",
+    "dea_week (pdd week)",
+    "external_pdd",
+    "internal_pdd",
+    "last_pdd_made",
+    "clockstop",
+    "volume_type",
+    "number_of_reschedules",
+    "scan_X41",
+    "scan_X42",
+    "number_of_contacts",
+    "contact_cs_bucket",
+    "concession_bucket_l1",
+    "c2d",
+    "c2p"
+  ],
+  "missing_values_raw": {
+    "fulfillment_shipment_id": 0,
+    "shipments": 0,
+    "packages": 0,
+    "order_id": 0,
+    "carrier": 0,
+    "warehouse_type": 0,
+    "network_type": 0,
+    "origin_node": 0,
+    "dest_postal_code": 13459,
+    "country": 0,
+    "sd_flag": 0,
+    "order_day": 0,
+    "ship_day": 0,
+    "slam_date": 0,
+    "dea_miss_type": 17402,
+    "dea_success": 34485,
+    "actual_delivery_day": 69824,
+    "external_ead": 0,
+    "internal_ead": 12635,
+    "dea_week (pdd week)": 0,
+    "external_pdd": 0,
+    "internal_pdd": 0,
+    "last_pdd_made": 404363,
+    "clockstop": 59290,
+    "volume_type": 0,
+    "number_of_reschedules": 0,
+    "scan_X41": 0,
+    "scan_X42": 0,
+    "number_of_contacts": 0,
+    "contact_cs_bucket": 930211,
+    "concession_bucket_l1": 934382,
+    "c2d": 71123,
+    "c2p": 71123
+  },
+  "exact_duplicate_rows": 13,
+  "fanout_rows_per_shipment": {
+    "1": 942934,
+    "2": 10530,
+    "3": 1939,
+    "4": 362,
+    "5": 31,
+    "6": 27,
+    "8": 4,
+    "10": 1
+  },
+  "contact_records_with_zero_contacts": 3941,
+  "contact_rows_count_without_reason": 0,
+  "impossible_dates_set_to_null": {
+    "order_day": 0,
+    "ship_day": 0,
+    "slam_date": 0,
+    "actual_delivery_day": 0,
+    "external_ead": 0,
+    "internal_ead": 0,
+    "external_pdd": 0,
+    "internal_pdd": 2,
+    "last_pdd_made": 2,
+    "clockstop": 0
+  },
+  "shipments": 955828,
+  "orders": 947788,
+  "contact_records": 41213,
+  "concession_records": 32469,
+  "checks": {
+    "dq_ship_before_order": 98,
+    "dq_delivery_before_ship": 1022,
+    "dq_delivery_before_order": 173,
+    "dq_pdd_before_order": 0,
+    "postal_code_missing": 13274,
+    "postal_code_missing_PT": 13272,
+    "postal_code_zero_padded": 62010,
+    "dea_not_measured": 33134,
+    "not_delivered": 63754,
+    "pdd_internal_differs_from_external": 3867,
+    "c2d_source_matches_derived": 890809,
+    "c2d_source_mismatch": 4,
+    "c2p_source_matches_external_pdd": 890809,
+    "c2p_source_non_null": 890817,
+    "dea_rule_clockstop_le_latest_pdd_agree": 897739,
+    "dea_rule_evaluable": 898546,
+    "reschedule_without_x41_x42": 29,
+    "x41_or_x42_without_reschedule": 0,
+    "dnr_shipments": 2040,
+    "dnr_shipments_not_delivered": 213,
+    "warehouse_network_inconsistent": 0
+  },
+  "date_ranges": {
+    "order_date": [
+      "2024-01-01",
+      "2024-11-14"
+    ],
+    "ship_date": [
+      "2024-01-02",
+      "2024-11-15"
+    ],
+    "slam_date": [
+      "2024-01-01",
+      "2024-11-14"
+    ],
+    "delivery_date": [
+      "2023-12-30",
+      "2024-11-15"
+    ],
+    "pdd": [
+      "2024-01-03",
+      "2024-12-31"
+    ],
+    "ead": [
+      "2024-01-04",
+      "2024-12-30"
+    ],
+    "last_pdd": [
+      "2024-01-03",
+      "2025-05-31"
+    ],
+    "clockstop_date": [
+      "2023-12-30",
+      "2024-11-14"
+    ]
+  },
+  "dea_week_excel_corrupted": 204818,
+  "output_files_mb": {
+    "concessions.parquet": 0.05,
+    "contacts.parquet": 0.07,
+    "shipments.parquet": 21.37
+  }
+}

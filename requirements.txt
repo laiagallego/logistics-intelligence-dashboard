@@ -1,0 +1,10 @@
+# Runtime (pinned to the versions the app was built and tested with)
+streamlit==1.67.0
+duckdb==2.0.1
+pyarrow==26.0.1
+pandas==3.1.1
+numpy==2.5.5
+plotly==7.2.0
+google-genai==3.6.1
+sqlglot==30.35.0
+psutil==7.2.2
