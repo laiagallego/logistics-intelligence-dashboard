@@ -32,7 +32,7 @@ Check before pushing: `git status` must not list `secrets.toml` or anything in `
 2. **Get API key → Create API key** (a new Google Cloud project is created automatically). Do **not** enable billing.
 3. Model: the app uses `gemini-3.6-flash` by default (verified working on 2026-11-28; older 2.x models are no
    longer offered to new keys). If a model is unavailable (404), overloaded (503/timeout) or out of free quota (429),
-   it automatically tries `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`,
+   it automatically tries `gemini-3.5-flash-lite`, `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.5-flash`,
    `gemini-3.1-flash-lite`, skips a failing model for 60 s and remembers the last one that worked. Free-tier quotas
    are per model, so the fallback also stretches the daily budget. To change the default set `GEMINI_MODEL`.
 4. Local use: copy `.streamlit/secrets.toml.example` → `.streamlit/secrets.toml` and paste the key
@@ -44,7 +44,7 @@ Check before pushing: `git status` must not list `secrets.toml` or anything in `
 
 Measured response time (2026-11-28, free tier): typically 2–15 s per question once a working model is known; the
 first question can take up to ~1 min when the newest models are overloaded (each overloaded model is skipped after
-at most 25 s). Each question has a 120 s budget, after which a "congested, retry" message is shown.
+at most 15 s). Each question has a 120 s budget, after which a "congested, retry" message is shown.
 
 Quota protection built in: ≥3 s between questions and ≤40 questions per session per hour, answer cache for
 repeated questions, compact prompts (last 6 turns, tool payloads ≤50 rows), friendly messages on 429/5xx errors.

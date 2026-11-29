@@ -25,7 +25,7 @@ from .semantic_layer import DATE_DIMENSIONS, DIMENSIONS, METRICS, UNAVAILABLE_ME
 DEFAULT_MODEL = "gemini-3.6-flash"
 #: Tried in order when a model is unavailable (404), overloaded (5xx) or out of free quota (429).
 #: Free-tier quotas are per model, so falling back also stretches the daily budget.
-FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash",
                    "gemini-3.1-flash-lite"]
 _last_working_model: str | None = None
 #: model -> unix time until which it is skipped (after 429 / overload / timeout)
@@ -189,8 +189,8 @@ class Assistant:
         from google import genai
         from google.genai import types
         self._types = types
-        # 25 s per HTTP request so an overloaded model never stalls the app; then the next model is tried.
-        self._client = genai.Client(api_key=self.api_key, http_options=types.HttpOptions(timeout=25_000))
+        # 15 s per HTTP request so an overloaded model never stalls the app; then the next model is tried.
+        self._client = genai.Client(api_key=self.api_key, http_options=types.HttpOptions(timeout=15_000))
 
     def _generate(self, contents: list[Any], config: Any, deadline: float | None = None) -> Any:
         global _last_working_model
