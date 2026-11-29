@@ -1,5 +1,7 @@
 # 📦 AI-Powered Logistics Intelligence Dashboard
 
+**Live app:** https://logistics-intelligence-dashboard.streamlit.app
+
 Interactive Business Intelligence platform for a 2024 European e-commerce logistics dataset
 (971,618 raw rows → **955,828 shipments / 947,788 orders**), with a Gemini-powered analyst that
 answers questions **and drives the dashboard** (filters, pages, charts, explorer).
